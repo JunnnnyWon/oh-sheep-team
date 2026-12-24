@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>양의 탈을 쓴 일곱 명 | Oh, Sheep! 팀</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="양의 탈을 쓴 일곱 명. 4인 파티 게임 Oh, Sheep!을 만드는 팀입니다.">
+<meta property="og:title" content="양의 탈을 쓴 일곱 명">
+<meta property="og:description" content="4인 파티 게임 Oh, Sheep!을 만드는 팀입니다.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://junnnnywon.github.io/oh-sheep-team/">
+<meta property="og:image" content="https://junnnnywon.github.io/oh-sheep-team/img/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#FF9DB0">
+<link rel="icon" type="image/svg+xml" href="img/icon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Asta+Sans:wght@400..800&family=Bagel+Fat+One&display=swap">
+<link rel="apple-touch-icon" href="img/icon-180.png">
+<link rel="stylesheet" href="css/site.css">
+<noscript><style>#race,#steal,#again,.compare input,.compare i{display:none}.tests li img{position:static!important;display:block!important;visibility:visible!important;translate:none!important;width:100%!important}</style></noscript>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="clip" viewBox="0 0 90 200">
+    <g stroke="#16253B" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
+      <path d="M13 34V8l8 14V6l8 16V5l8 17V5l8 17V5l8 17V5l8 17V6l8 16V8l7 14v12z" fill="#DDE6EA"/>
+      <path d="M9 32h72l-6 26H15z" fill="#F6FAFB"/>
+      <path d="M14 58h62c6 28 5 52 0 78-3 16-5 34-7 46-1 8-6 12-13 12H34c-7 0-12-4-13-12-2-12-4-30-7-46-5-26-6-50 0-78z" fill="#E8483A"/>
+      <path d="M29 74h32c3 16 3 32 0 46H29c-3-14-3-30 0-46z" fill="#16253B"/>
+      <path d="M36 150h18M37 163h16" fill="none"/>
+    </g>
+    <path d="M39 86h12v16H39z" fill="#FFCB3D"/>
+    <path d="M20 66c-3 20-3 40 1 62" fill="none" stroke="#FF8D80" stroke-width="5" stroke-linecap="round"/>
+  </symbol></svg>
+<a class="skip" href="#game">본문으로 건너뛰기</a>
+
+<header>
+  <a class="mark" href="#top">Oh, Sheep! 팀</a>
+  <nav aria-label="바로 가기">
+    <a href="#people">사람들</a>
+    <a href="#tests">시험판</a>
+    <a href="#sketch">스케치</a>
+    <a href="#rules">규칙</a>
+  </nav>
+</header>
+
+<main>
+<section class="hero" id="top">
+  <div class="title">
+    <h1><span>양의 탈을 쓴</span> <span>일곱 명</span></h1>
+    <div class="who">
+      <p>늑대는 아닙니다. 4인&nbsp;파티&nbsp;게임 Oh,&nbsp;Sheep!을 만드는 팀입니다.</p>
+      <div class="tools" hidden>
+        <button type="button" id="strip">홀딱 깎기</button>
+        <span id="count">털을 문질러 깎아 보세요</span>
+      </div>
+    </div>
+  </div>
+  <ul class="flock" aria-label="팀원 일곱 명의 양 캐릭터">
+    <li><img src="img/sheep-kim.webp" width="480" height="490" alt="소용돌이 모양 갈색 털을 얹은 양" draggable="false"><b>김성률</b></li>
+    <li><img src="img/sheep-kwon.webp" width="480" height="490" alt="젖소처럼 얼룩무늬 털이 난 양" draggable="false"><b>권해원</b></li>
+    <li><img src="img/sheep-yoon.webp" width="480" height="490" alt="초록 모자를 뒤집어쓴 양" draggable="false"><b>윤은총</b></li>
+    <li><img src="img/sheep-seventh.webp" width="480" height="490" alt="온몸이 털에 파묻혀 눈만 보이는 양" draggable="false"><b>아직 털 속</b></li>
+    <li><img src="img/sheep-hong.webp" width="480" height="490" alt="왕관을 쓰고 붉은 망토를 두른 양" draggable="false"><b>홍다은</b></li>
+    <li><img src="img/sheep-oh.webp" width="480" height="490" alt="짙은 목도리를 턱까지 두른 양" draggable="false"><b>오주현</b></li>
+    <li><img src="img/sheep-sung.webp" width="480" height="490" alt="털이 새까만 양" draggable="false"><b>성수인</b></li>
+  </ul>
+  <canvas class="wool" id="wool" aria-hidden="true"></canvas>
+  <div class="burst" aria-hidden="true"><svg viewBox="-110 -110 220 220"><path id="star"/></svg><b>홀딱!!</b></div>
+  <svg class="clipper" viewBox="0 0 90 200" aria-hidden="true"><use href="#clip"/></svg>
+</section>
+
+<section class="turn" id="game">
+  <button type="button" class="glyph" id="glyph" data-wool="1" aria-label="지금은 털. 누르면 탈">
+    <svg viewBox="0 0 460 440" aria-hidden="true">
+      <g fill="none" stroke="#16253B" stroke-width="54" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M62 60V206M62 60H210M62 133H196M62 206H214"/>
+        <path d="M345 40V232"/>
+        <path d="M84 284H340V338H88V396H350"/>
+      </g>
+      <path class="ghost" d="M345 133H424" fill="none" stroke="#16253B" stroke-width="3" stroke-dasharray="7 9"/>
+      <path class="stub" d="M284 133H300" fill="none" stroke="#E8483A" stroke-width="54" stroke-linecap="round"/>
+    </svg>
+  </button>
+  <div class="say">
+    <p class="lead">획 하나만 돌리면 탈이 털.</p>
+    <h2>양의 털을 뺏는 게임을 만듭니다</h2>
+    <p>털을 뺏을수록 뚱뚱해지고, 끝까지 순위가 뒤집히는 난장판 털 쟁탈전. PC 한 대에 네 명이 붙어 앉거나, 온라인 방에 모여서 합니다. 빈자리는&nbsp;봇이&nbsp;채웁니다.</p>
+    <p class="tale">털이 제일 풍성한 양이 농장 밖으로 팔려&nbsp;나갔습니다. 남은 양들은 그게 자유인 줄 알고 털을 모으기 시작합니다.</p>
+  </div>
+</section>
+
+<section class="people" id="people">
+  <h2>털 색도 하는 일도 다릅니다</h2>
+  <ol>
+    <li class="kim"><img src="img/sheep-kim.webp" width="480" height="490" alt="" loading="lazy"><div><h3>김성률</h3><p>팀장, 이펙트</p></div></li>
+    <li class="kwon"><img src="img/sheep-kwon.webp" width="480" height="490" alt="" loading="lazy"><div><h3>권해원</h3><p>아트 디렉터, 캐릭터와 배경 원화</p></div></li>
+    <li class="yoon"><img src="img/sheep-yoon.webp" width="480" height="490" alt="" loading="lazy"><div><h3>윤은총</h3><p>캐릭터와 배경 원화</p></div></li>
+    <li class="hong"><img src="img/sheep-hong.webp" width="480" height="490" alt="" loading="lazy"><div><h3>홍다은</h3><p>캐릭터 모델링</p></div></li>
+    <li class="oh"><img src="img/sheep-oh.webp" width="480" height="490" alt="" loading="lazy"><div><h3>오주현</h3><p>배경 모델링</p></div></li>
+    <li class="sung"><img src="img/sheep-sung.webp" width="480" height="490" alt="" loading="lazy"><div><h3>성수인</h3><p>애니메이션</p></div></li>
+    <li class="seventh"><img src="img/sheep-seventh.webp" width="480" height="490" alt="" loading="lazy"><div><h3>아직 털 속</h3><p>코드와 기획. 이름은 아직 털&nbsp;속에&nbsp;있습니다.</p></div></li>
+  </ol>
+</section>
+
+<section class="tests edge" id="tests">
+  <h2>어떤 재미가 맞는지 몰라서, 다섯 번 더 만들었습니다</h2>
+  <p class="lead">같은 양, 같은 바리깡으로 재미 하나씩만 세게 밀어 본 판들입니다. 아직 공개하지 않은 시험판입니다.</p>
+  <ul>
+    <li class="on"><svg class="nib" viewBox="0 0 90 200" aria-hidden="true"><use href="#clip"/></svg><button type="button" aria-pressed="true"><b>욕심</b><span>털 장수가 왔다</span></button><p>원 안에서 버틸수록 털값이 오릅니다. 맞거나 깎이면 처음 값으로 돌아갑니다.</p><img src="img/play-merchant.webp" width="1100" height="579" loading="lazy" alt="시험판 화면. 털 장수의 원 둘레에 양들이 모여 있다."></li>
+    <li><svg class="nib" viewBox="0 0 90 200" aria-hidden="true"><use href="#clip"/></svg><button type="button" aria-pressed="false"><b>허둥대기</b><span>펑! 왕관</span></button><p>왕관을 쓰면 털이 저절로 자랍니다. 빨개지면 터지기 전에 남에게 떠넘깁니다.</p><img src="img/play-crown.webp" width="1100" height="579" loading="lazy" alt="시험판 화면. 왕관을 쓴 양을 다른 양들이 둘러싸고 있다."></li>
+    <li><svg class="nib" viewBox="0 0 90 200" aria-hidden="true"><use href="#clip"/></svg><button type="button" aria-pressed="false"><b>속이기</b><span>시치미 떼</span></button><p>모자를 벗고 똑같이 생긴 양 떼에 숨어 친구를 찾아냅니다. 잘못 짚으면 내 모자만 들통납니다.</p><img src="img/play-hide.webp" width="1100" height="579" loading="lazy" alt="시험판 화면. 똑같이 생긴 흰 양들이 원 안에 흩어져 있다."></li>
+    <li><svg class="nib" viewBox="0 0 90 200" aria-hidden="true"><use href="#clip"/></svg><button type="button" aria-pressed="false"><b>한 방</b><span>밀어밀어 씨름</span></button><p>털을 깎아 가볍게 만든 다음, 원 밖으로 날려 보냅니다.</p><img src="img/play-sumo.webp" width="1100" height="579" loading="lazy" alt="시험판 화면. 둥근 씨름판 한가운데서 양들이 부딪친다."></li>
+    <li><svg class="nib" viewBox="0 0 90 200" aria-hidden="true"><use href="#clip"/></svg><button type="button" aria-pressed="false"><b>손발 맞추기</b><span>뭐든지 골인</span></button><p>2대 2로 털공을 골대에 넣습니다. 상대 양을 차 넣어도 점수입니다.</p><img src="img/play-goal.webp" width="1100" height="579" loading="lazy" alt="시험판 화면. 양쪽에 골대가 있는 운동장에서 양 네 마리가 공을 다툰다."></li>
+  </ul>
+</section>
+
+<section class="sketch teeth" id="sketch">
+  <h2>스케치 한 장, 그리고 지금 화면</h2>
+  <div class="compare" style="--x:78%">
+    <img src="img/game.webp" width="1165" height="728" loading="lazy" alt="지금의 게임 화면. 노란 원 안에서 양들이 엉켜 털을 뺏고 있다.">
+    <img class="over" src="img/sketch.webp" width="1600" height="1000" loading="lazy" alt="팀이 그린 스케치. 왕관을 쓴 양이 바리깡을 들고 상대 양과 맞서고 있다.">
+    <i aria-hidden="true"><svg viewBox="0 0 90 200"><use href="#clip"/></svg></i>
+    <input type="range" id="wipe" min="0" max="100" value="78" aria-label="스케치와 게임 화면의 경계 옮기기">
+  </div>
+  <div class="caps"><p>팀이 그린 대결 장면</p><p>지금 돌아가는 게임</p></div>
+</section>
+
+<section class="rules edge" id="rules">
+  <div class="wrap">
+    <h2>털 스무 뭉치면 속도는 거의 절반</h2>
+    <p>게임 속 숫자 그대로 달립니다. 털이 없는 양은 760, 스무 뭉치를 두른 양은 390입니다.</p>
+  </div>
+  <canvas id="race" role="img" aria-label="털이 없는 양과 털 스무 뭉치를 두른 양이 나란히 달립니다. 털이 없는 양이 약 두 배 빠릅니다."></canvas>
+  <div class="wrap board">
+    <button type="button" id="steal">털 뺏기</button>
+    <p id="lane0" class="lane"><b>위쪽 양</b> <span>털 0뭉치, 속도 760, 발차기</span></p>
+    <p id="lane1" class="lane"><b>아래쪽 양</b> <span>털 20뭉치, 속도 390, 구르기</span></p>
+    <p id="said" class="sr" aria-live="polite"></p>
+  </div>
+  <ul class="wrap laws">
+    <li class="on"><h3>털이 곧 점수</h3><p>시간이 끝났을 때 털이 가장 많은 양이 이깁니다. 대신 뚱뚱하고 느려서 모두의 표적이 됩니다.</p></li>
+    <li><h3>무거우면 구르고, 가벼우면 찬다</h3><p>열두 뭉치부터는 굴러서 도망칩니다. 그보다 적으면 발차기로 남의 털을 털어 냅니다.</p></li>
+    <li><h3>다섯 번이면 홀딱</h3><p>같은 양을 다섯 번 연달아 깎으면 남은 털까지 전부 벗겨집니다.</p></li>
+  </ul>
+</section>
+
+<section class="finale teeth">
+  <p class="bite"><span aria-hidden="true">양</span><span aria-hidden="true">앙</span><span aria-hidden="true">잉</span><span class="sr">양, 앙, 잉</span></p>
+  <div>
+    <h2>마지막 30초</h2>
+    <p>목양견이 나타나 원 밖에 있는 양을 뭅니다. 모두 원 안으로 몰려들고, 순위는 여기서 또 뒤집힙니다.</p>
+  </div>
+  <img src="img/finale.webp" width="1080" height="561" loading="lazy" alt="게임 화면. 붉게 변한 농장에서 노란 원 안으로 양들이 몰리고, 원 가장자리에 검고 흰 목양견이 있다.">
+</section>
+
+<section class="end edge" id="end">
+  <h2>털은 또 자랍니다</h2>
+  <p>Oh,&nbsp;Sheep!도 아직 자라는 중입니다. 그래서&nbsp;계속&nbsp;깎고, 계속&nbsp;만듭니다.</p>
+  <div class="act"><button type="button" id="again">처음부터 다시 깎기</button><span id="contact"></span></div>
+  <canvas class="wool" id="regrow" aria-hidden="true"></canvas>
+</section>
+</main>
+
+<footer><p>Oh, Sheep! 팀</p><p>김성률, 권해원, 윤은총, 홍다은, 오주현, 성수인, <span id="last">그리고 털 속의 한 명</span></p><p>게임 이름은 가제입니다.</p></footer>
+
+<script src="js/config.js"></script>
+<script src="js/wool.js"></script>
+<script src="js/site.js"></script>
+</body>
+</html>
